@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Todo List</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 40px 20px;
+            margin: 0;
+        }
+        .app {
+            width: 100%;
+            max-width: 480px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        input[type="text"] {
+            flex: 1;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: #1e293b;
+            color: white;
+        }
+        input[type="text"]:focus {
+            outline: 2px solid #38bdf8;
+        }
+        button {
+            background: #38bdf8;
+            color: #0f172a;
+            border: none;
+            padding: 0 22px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        button:hover { background: #7dd3fc; }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        li {
+            background: #1e293b;
+            padding: 14px 18px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: opacity 0.2s;
+        }
+        li.completed {
+            opacity: 0.5;
+            text-decoration: line-through;
+        }
+        li input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #38bdf8;
+        }
+        .delete-btn {
+            margin-left: auto;
+            background: transparent;
+            color: #f87171;
+            padding: 4px 10px;
+            font-size: 0.9rem;
+        }
+        .delete-btn:hover { color: #ef4444; }
+        .empty {
+            text-align: center;
+            color: #64748b;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <h1>✅ Todo List</h1>
+        
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="Add a new task..." autocomplete="off">
+            <button onclick="addTodo()">Add</button>
+        </div>
+
+        <ul id="todoList"></ul>
+        <p class="empty" id="emptyMessage">No tasks yet. Add one above!</p>
+    </div>
+
+    <script>
+        const input = document.getElementById('todoInput');
+        const list = document.getElementById('todoList');
+        const emptyMsg = document.getElementById('emptyMessage');
+
+        function updateEmpty() {
+            emptyMsg.style.display = list.children.length === 0 ? 'block' : 'none';
+        }
+
+        function addTodo() {
+            const text = input.value.trim();
+            if (!text) return;
+
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <input type="checkbox" onchange="this.parentElement.classList.toggle('completed')">
+                <span>${text}</span>
+                <button class="delete-btn" onclick="this.parentElement.remove(); updateEmpty()">Delete</button>
+            `;
+            list.appendChild(li);
+            input.value = '';
+            updateEmpty();
+        }
+
+        input.addEventListener('keypress', e => {
+            if (e.key === 'Enter') addTodo();
+        });
+
+        updateEmpty();
+    </script>
+</body>
+</html>

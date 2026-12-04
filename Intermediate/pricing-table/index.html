@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Table</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: system-ui, sans-serif;
+            background: #f8fafc;
+            margin: 0;
+            padding: 60px 20px;
+            color: #0f172a;
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 50px;
+        }
+        .pricing {
+            display: flex;
+            gap: 24px;
+            max-width: 1000px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 32px;
+            width: 300px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        .card.popular {
+            border: 2px solid #3b82f6;
+            position: relative;
+        }
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #3b82f6;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+        .plan-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin: 16px 0;
+        }
+        .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #64748b;
+        }
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 24px 0;
+        }
+        li {
+            padding: 8px 0;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        li::before {
+            content: "✓";
+            color: #22c55e;
+            font-weight: bold;
+        }
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+        .btn-outline {
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+        }
+        .btn-outline:hover {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-solid {
+            background: #3b82f6;
+            color: white;
+        }
+        .btn-solid:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Simple Pricing</h1>
+    <p class="subtitle">Choose the plan that works best for you</p>
+
+    <div class="pricing">
+        <div class="card">
+            <div class="plan-name">Starter</div>
+            <div class="price">$9<span>/mo</span></div>
+            <ul>
+                <li>1 Project</li>
+                <li>5 GB Storage</li>
+                <li>Basic Support</li>
+                <li>Community Access</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Get Started</a>
+        </div>
+
+        <div class="card popular">
+            <div class="badge">Most Popular</div>
+            <div class="plan-name">Pro</div>
+            <div class="price">$29<span>/mo</span></div>
+            <ul>
+                <li>10 Projects</li>
+                <li>50 GB Storage</li>
+                <li>Priority Support</li>
+                <li>Advanced Analytics</li>
+            </ul>
+            <a href="#" class="btn btn-solid">Get Started</a>
+        </div>
+
+        <div class="card">
+            <div class="plan-name">Business</div>
+            <div class="price">$79<span>/mo</span></div>
+            <ul>
+                <li>Unlimited Projects</li>
+                <li>200 GB Storage</li>
+                <li>24/7 Support</li>
+                <li>Custom Integrations</li>
+            </ul>
+            <a href="#" class="btn btn-outline">Get Started</a>
+        </div>
+    </div>
+</body>
+</html>
