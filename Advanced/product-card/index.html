@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-commerce Product Card</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+    .card { background: white; width: 320px; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+    .img { height: 200px; background: linear-gradient(135deg, #a5b4fc, #818cf8); display: flex; align-items: center; justify-content: center; font-size: 4rem; }
+    .info { padding: 24px; }
+    .badge { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 0.75rem; padding: 4px 10px; border-radius: 20px; font-weight: 600; margin-bottom: 10px; }
+    h2 { margin: 0 0 8px; font-size: 1.25rem; }
+    .price { font-size: 1.5rem; font-weight: 700; color: #0f172a; margin: 12px 0; }
+    .price span { font-size: 0.9rem; color: #94a3b8; text-decoration: line-through; margin-left: 8px; font-weight: 400; }
+    button { width: 100%; padding: 14px; background: #4f46e5; color: white; border: none; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: #4338ca; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="img">👟</div>
+    <div class="info">
+      <span class="badge">New Arrival</span>
+      <h2>Running Shoes Pro</h2>
+      <p style="color:#64748b; font-size:0.95rem;">Lightweight and comfortable for everyday runs.</p>
+      <div class="price">$89 <span>$120</span></div>
+      <button>Add to Cart</button>
+    </div>
+  </div>
+</body>
+</html>

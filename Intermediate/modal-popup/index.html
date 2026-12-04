@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal Popup</title>
+  <style>
+    body { font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #f1f5f9; }
+    button { padding: 14px 28px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); display: none; align-items: center; justify-content: center; }
+    .overlay.show { display: flex; }
+    .modal { background: white; padding: 32px; border-radius: 16px; max-width: 400px; width: 90%; text-align: center; }
+    .modal h2 { margin-top: 0; }
+    .close { margin-top: 20px; background: #64748b; }
+  </style>
+</head>
+<body>
+  <button onclick="document.getElementById('modal').classList.add('show')">Open Modal</button>
+  <div class="overlay" id="modal" onclick="if(event.target===this) this.classList.remove('show')">
+    <div class="modal">
+      <h2>Hello!</h2>
+      <p>This is a simple modal popup created with pure HTML, CSS and a tiny bit of JavaScript.</p>
+      <button class="close" onclick="document.getElementById('modal').classList.remove('show')">Close</button>
+    </div>
+  </div>
+</body>
+</html>

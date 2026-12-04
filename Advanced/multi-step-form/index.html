@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Multi-step Form</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; padding: 20px; }
+    .form { background: white; padding: 36px; border-radius: 16px; width: 100%; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.06); }
+    .steps { display: flex; gap: 8px; margin-bottom: 28px; }
+    .step-dot { flex: 1; height: 6px; background: #e2e8f0; border-radius: 3px; }
+    .step-dot.active { background: #3b82f6; }
+    h2 { margin-top: 0; }
+    label { display: block; margin: 14px 0 6px; font-weight: 500; }
+    input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 1rem; box-sizing: border-box; }
+    .actions { display: flex; justify-content: space-between; margin-top: 28px; }
+    button { padding: 12px 24px; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .next { background: #3b82f6; color: white; }
+    .back { background: #e2e8f0; }
+    .step { display: none; }
+    .step.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="form">
+    <div class="steps">
+      <div class="step-dot active" id="d1"></div>
+      <div class="step-dot" id="d2"></div>
+      <div class="step-dot" id="d3"></div>
+    </div>
+
+    <div class="step active" id="s1">
+      <h2>Personal Info</h2>
+      <label>Full Name</label>
+      <input type="text" placeholder="John Doe">
+      <label>Email</label>
+      <input type="email" placeholder="john@example.com">
+      <div class="actions"><span></span><button class="next" onclick="go(2)">Next</button></div>
+    </div>
+
+    <div class="step" id="s2">
+      <h2>Address</h2>
+      <label>City</label>
+      <input type="text" placeholder="New York">
+      <label>Country</label>
+      <input type="text" placeholder="USA">
+      <div class="actions">
+        <button class="back" onclick="go(1)">Back</button>
+        <button class="next" onclick="go(3)">Next</button>
+      </div>
+    </div>
+
+    <div class="step" id="s3">
+      <h2>Confirm</h2>
+      <p>Click finish to submit your information.</p>
+      <div class="actions">
+        <button class="back" onclick="go(2)">Back</button>
+        <button class="next" onclick="alert('Submitted!')">Finish</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    function go(n) {
+      document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+      document.getElementById('s'+n).classList.add('active');
+      document.querySelectorAll('.step-dot').forEach((d,i) => d.classList.toggle('active', i < n));
+    }
+  </script>
+</body>
+</html>

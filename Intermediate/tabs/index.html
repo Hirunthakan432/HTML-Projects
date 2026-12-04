@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabs Component</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 60px auto; padding: 0 20px; }
+    .tabs { display: flex; gap: 4px; border-bottom: 2px solid #e2e8f0; }
+    .tab { padding: 12px 20px; cursor: pointer; background: none; border: none; font-size: 1rem; color: #64748b; border-bottom: 2px solid transparent; margin-bottom: -2px; }
+    .tab.active { color: #2563eb; border-bottom-color: #2563eb; font-weight: 600; }
+    .panel { padding: 24px 0; display: none; }
+    .panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <div class="tabs">
+    <button class="tab active" onclick="showTab(0)">Home</button>
+    <button class="tab" onclick="showTab(1)">About</button>
+    <button class="tab" onclick="showTab(2)">Contact</button>
+  </div>
+  <div class="panel active">Welcome to the home tab. This is the default content.</div>
+  <div class="panel">About us: We create simple and useful HTML projects.</div>
+  <div class="panel">Contact: hello@example.com</div>
+
+  <script>
+    function showTab(index) {
+      document.querySelectorAll('.tab').forEach((t,i) => t.classList.toggle('active', i===index));
+      document.querySelectorAll('.panel').forEach((p,i) => p.classList.toggle('active', i===index));
+    }
+  </script>
+</body>
+</html>

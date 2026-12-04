@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+    .calc { background: #1e293b; padding: 20px; border-radius: 16px; width: 280px; }
+    .display { background: #0f172a; color: white; font-size: 2rem; text-align: right; padding: 16px; border-radius: 10px; margin-bottom: 16px; min-height: 40px; }
+    .buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    button { padding: 18px; font-size: 1.2rem; border: none; border-radius: 10px; background: #334155; color: white; cursor: pointer; }
+    button:hover { background: #475569; }
+    .op { background: #3b82f6; }
+    .eq { background: #22c55e; grid-column: span 2; }
+  </style>
+</head>
+<body>
+  <div class="calc">
+    <div class="display" id="display">0</div>
+    <div class="buttons">
+      <button onclick="clearDisplay()">C</button>
+      <button onclick="append('/')" class="op">/</button>
+      <button onclick="append('*')" class="op">×</button>
+      <button onclick="append('-')" class="op">-</button>
+      <button onclick="append('7')">7</button>
+      <button onclick="append('8')">8</button>
+      <button onclick="append('9')">9</button>
+      <button onclick="append('+')" class="op">+</button>
+      <button onclick="append('4')">4</button>
+      <button onclick="append('5')">5</button>
+      <button onclick="append('6')">6</button>
+      <button onclick="append('0')">0</button>
+      <button onclick="append('1')">1</button>
+      <button onclick="append('2')">2</button>
+      <button onclick="append('3')">3</button>
+      <button onclick="calculate()" class="eq">=</button>
+    </div>
+  </div>
+  <script>
+    let display = document.getElementById('display');
+    function append(val) {
+      if (display.innerText === '0') display.innerText = val;
+      else display.innerText += val;
+    }
+    function clearDisplay() { display.innerText = '0'; }
+    function calculate() {
+      try { display.innerText = eval(display.innerText.replace('×','*')); }
+      catch { display.innerText = 'Error'; }
+    }
+  </script>
+</body>
+</html>
