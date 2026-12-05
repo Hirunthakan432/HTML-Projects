@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sidebar Layout</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; display: flex; min-height: 100vh; }
+    .sidebar { width: 220px; background: #1e293b; color: #94a3b8; padding: 24px 16px; flex-shrink: 0; }
+    .sidebar h2 { color: white; margin-bottom: 24px; padding-left: 12px; }
+    .sidebar a { display: block; padding: 10px 12px; color: inherit; text-decoration: none; border-radius: 8px; margin-bottom: 4px; }
+    .sidebar a:hover, .sidebar a.active { background: #334155; color: white; }
+    .content { flex: 1; padding: 40px; background: #f8fafc; }
+    .content h1 { margin-bottom: 12px; }
+    @media (max-width: 600px) { .sidebar { width: 60px; } .sidebar h2, .sidebar a span { display: none; } }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>Menu</h2>
+    <a href="#" class="active"><span>Dashboard</span></a>
+    <a href="#"><span>Projects</span></a>
+    <a href="#"><span>Team</span></a>
+    <a href="#"><span>Settings</span></a>
+  </aside>
+  <main class="content">
+    <h1>Dashboard</h1>
+    <p>This is a classic sidebar + content layout pattern used in many admin interfaces.</p>
+  </main>
+</body>
+</html>

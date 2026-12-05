@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counter App</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: white; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; margin: 0; }
+    #count { font-size: 5rem; font-weight: 800; margin: 20px 0; }
+    .btns { display: flex; gap: 16px; }
+    button { width: 60px; height: 60px; font-size: 1.8rem; border: none; border-radius: 50%; cursor: pointer; background: #3b82f6; color: white; }
+    button:hover { background: #2563eb; }
+    .reset { background: #64748b; border-radius: 12px; width: auto; padding: 0 20px; font-size: 1rem; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Counter</h1>
+  <div id="count">0</div>
+  <div class="btns">
+    <button onclick="change(-1)">−</button>
+    <button onclick="change(1)">+</button>
+  </div>
+  <button class="reset" onclick="set(0)">Reset</button>
+  <script>
+    let n = 0;
+    const el = document.getElementById('count');
+    function change(d) { n += d; el.textContent = n; }
+    function set(v) { n = v; el.textContent = n; }
+  </script>
+</body>
+</html>

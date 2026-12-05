@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tooltip</title>
+  <style>
+    body { font-family: system-ui, sans-serif; min-height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; background: #f1f5f9; }
+    .wrap { position: relative; display: inline-block; }
+    .btn { padding: 14px 28px; background: #3b82f6; color: white; border: none; border-radius: 8px; font-size: 1rem; cursor: pointer; }
+    .tooltip { visibility: hidden; opacity: 0; position: absolute; bottom: 125%; left: 50%; transform: translateX(-50%); background: #0f172a; color: white; padding: 8px 14px; border-radius: 6px; font-size: 0.85rem; white-space: nowrap; transition: opacity 0.2s; }
+    .tooltip::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #0f172a; }
+    .wrap:hover .tooltip { visibility: visible; opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <button class="btn">Hover me</button>
+    <span class="tooltip">This is a tooltip!</span>
+  </div>
+</body>
+</html>
