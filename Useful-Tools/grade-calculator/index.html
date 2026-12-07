@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate weighted grades and estimate your overall result.">
+  <title>Grade Calculator</title><link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+  <header><a class="brand" href="#">Grade<span>Wise</span></a><span>Academic calculator</span></header>
+  <main>
+    <section class="hero"><p class="eyebrow">KNOW WHERE YOU STAND</p><h1>Understand your progress.</h1><p>Enter your marks and their weights to calculate a weighted result.</p></section>
+    <section class="workspace">
+      <div class="panel">
+        <div class="heading"><div><p class="eyebrow">ASSESSMENTS</p><h2>Your subjects or tests</h2></div><button id="addRow" class="secondary" type="button">＋ Add row</button></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Assessment</th><th scope="col">Mark (%)</th><th scope="col">Weight (%)</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody id="gradeRows"></tbody></table></div>
+        <p class="hint">Weights should total 100% for a complete course result. The calculator also shows a weighted result for partial entries.</p>
+        <div class="actions"><button id="calculate" class="primary" type="button">Calculate result</button><button id="reset" class="text-button" type="button">Reset</button></div>
+        <p id="message" role="status" class="message"></p>
+      </div>
+      <aside class="result-card"><p class="eyebrow">YOUR RESULT</p><div id="result" class="result">—<span>%</span></div><p id="gradeLabel">Add your marks to begin</p><div class="meter"><div id="meterFill"></div></div><div class="result-foot"><span>Weight entered</span><strong id="weightTotal">0%</strong></div><p class="disclaimer">This is an estimate based on the marks and weights you enter. Your institution's grading rules may differ.</p></aside>
+    </section>
+  </main>
+  <footer>GradeWise · Learn from every result.</footer>
+</body>
+</html>
