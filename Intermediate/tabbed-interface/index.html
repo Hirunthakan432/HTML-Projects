@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Switch between content panels using accessible tab buttons.">
+<title>Tabbed Information Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:32px 16px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f6fb;color:#172033;line-height:1.6}
+main{width:min(100%,850px);margin:auto;background:#fff;padding:clamp(22px,5vw,42px);border-radius:20px;box-shadow:0 14px 40px #18274612}
+h1{line-height:1.15;color:#20376f;margin-top:0}p{color:#53627a}.panel{padding:20px;border:1px solid #e2e8f0;border-radius:14px;background:#f8faff}
+button,.button{border:0;border-radius:9px;padding:11px 17px;background:#3156a5;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:6px 0 12px}
+label{font-weight:600}a{color:#3156a5}small,.muted{color:#64748b}
+
+</style>
+</head>
+<body><main><p class="muted">HTML PROJECT COLLECTION</p><h1>Tabbed Information Panel</h1><p>Switch between content panels using accessible tab buttons.</p><div class="panel"><div role="tablist" aria-label="Information"><button role="tab" aria-selected="true" data-tab="one">Overview</button> <button role="tab" aria-selected="false" data-tab="two">Features</button> <button role="tab" aria-selected="false" data-tab="three">Support</button></div><section id="one" role="tabpanel"><h2>Overview</h2><p>A small demonstration of a tabbed interface.</p></section><section id="two" role="tabpanel" hidden><h2>Features</h2><p>Organized content, keyboard-friendly buttons and a compact layout.</p></section><section id="three" role="tabpanel" hidden><h2>Support</h2><p>Use the tabs to switch between these sections.</p></section></div></main>
+<script>document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));document.querySelectorAll('[role=tabpanel]').forEach(p=>p.hidden=p.id!==b.dataset.tab)}))</script>
+</body></html>
