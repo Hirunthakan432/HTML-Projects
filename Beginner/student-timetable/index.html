@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple weekly student timetable built with HTML and CSS.">
+  <title>Student Weekly Timetable</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem; font-family: Arial, sans-serif; background: #f3f6fb; color: #172033; }
+    main { max-width: 900px; margin: auto; }
+    h1, .intro { text-align: center; }
+    .intro { color: #64748b; margin-bottom: 2rem; }
+    .table-wrap { overflow-x: auto; background: white; border-radius: 14px; box-shadow: 0 8px 24px #17203312; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; }
+    th, td { padding: 1rem; text-align: center; border: 1px solid #e5eaf2; }
+    th { background: #263b80; color: white; }
+    tbody th { background: #eaf0ff; color: #263b80; }
+    tr:nth-child(even) td { background: #f8faff; }
+    footer { text-align: center; margin-top: 1.5rem; color: #64748b; font-size: .9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My Weekly Timetable</h1>
+    <p class="intro">A simple plan to organize study time throughout the week.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Time</th><th>Monday</th><th>Tuesday</th><th>Wednesday</th><th>Thursday</th><th>Friday</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>8:00–9:00</th><td>Mathematics</td><td>English</td><td>Science</td><td>ICT</td><td>Mathematics</td></tr>
+          <tr><th>9:00–10:00</th><td>Science</td><td>History</td><td>English</td><td>Mathematics</td><td>ICT</td></tr>
+          <tr><th>10:00–10:30</th><td colspan="5">Break</td></tr>
+          <tr><th>10:30–11:30</th><td>ICT</td><td>Mathematics</td><td>History</td><td>English</td><td>Science</td></tr>
+          <tr><th>11:30–12:30</th><td>Reading</td><td>Science</td><td>ICT</td><td>History</td><td>Reading</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>Tip: Replace these sample subjects and times with your own schedule.</footer>
+  </main>
+</body>
+</html>
