@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="A front-end multi-step registration form with basic validation.">
+<title>Multi-step Registration UI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:32px 16px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f6fb;color:#172033;line-height:1.6}
+main{width:min(100%,850px);margin:auto;background:#fff;padding:clamp(22px,5vw,42px);border-radius:20px;box-shadow:0 14px 40px #18274612}
+h1{line-height:1.15;color:#20376f;margin-top:0}p{color:#53627a}.panel{padding:20px;border:1px solid #e2e8f0;border-radius:14px;background:#f8faff}
+button,.button{border:0;border-radius:9px;padding:11px 17px;background:#3156a5;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:6px 0 12px}
+label{font-weight:600}a{color:#3156a5}small,.muted{color:#64748b}
+
+</style>
+</head>
+<body><main><p class="muted">HTML PROJECT COLLECTION</p><h1>Multi-step Registration UI</h1><p>A front-end multi-step registration form with basic validation.</p><form id="form" class="panel"><p id="step">Step 1 of 2</p><section id="first"><label for="name">Full name</label><input id="name" required autocomplete="name"><label for="email">Email</label><input id="email" type="email" required autocomplete="email"><button type="button" id="next">Continue</button></section><section id="second" hidden><label for="interest">Area of interest</label><select id="interest"><option>Web development</option><option>Design</option><option>Science</option></select><button type="button" id="back">Back</button> <button type="submit">Finish</button></section><p id="status" aria-live="polite"></p></form></main>
+<script>const first=document.querySelector('#first'),second=document.querySelector('#second');document.querySelector('#next').onclick=()=>{if(document.querySelector('#name').reportValidity()&&document.querySelector('#email').reportValidity()){first.hidden=true;second.hidden=false;document.querySelector('#step').textContent='Step 2 of 2'}};document.querySelector('#back').onclick=()=>{second.hidden=true;first.hidden=false;document.querySelector('#step').textContent='Step 1 of 2'};document.querySelector('#form').onsubmit=e=>{e.preventDefault();document.querySelector('#status').textContent='Demo complete. No information was sent.'}</script>
+</body></html>
