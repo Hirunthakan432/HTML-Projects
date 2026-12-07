@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean book review card made with HTML and CSS.">
+  <title>Book Review Card</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 1.5rem; background: #f4efe8; font-family: Georgia, serif; color: #29251f; }
+    .card { width: min(100%, 520px); padding: 2rem; background: #fffdf9; border: 1px solid #e8dfd2; border-radius: 18px; box-shadow: 0 14px 35px #4b382015; }
+    .eyebrow { color: #96734d; font: 700 .75rem Arial, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { margin: .6rem 0 .3rem; font-size: 2rem; }
+    .author { color: #756b60; font-style: italic; }
+    .rating { margin: 1.2rem 0; color: #b7791f; font: 700 1rem Arial, sans-serif; }
+    blockquote { margin: 1.2rem 0; padding-left: 1rem; border-left: 3px solid #c59b68; color: #62584d; line-height: 1.7; }
+    .review { line-height: 1.8; }
+    .tag { display: inline-block; margin-top: .7rem; padding: .4rem .7rem; border-radius: 99px; background: #f2e8d9; color: #76552f; font: .8rem Arial, sans-serif; }
+  </style>
+</head>
+<body>
+  <article class="card">
+    <div class="eyebrow">Book of the month</div>
+    <h1>The Secret Garden</h1>
+    <p class="author">by Frances Hodgson Burnett</p>
+    <p class="rating" aria-label="5 out of 5 stars">★★★★★ <span style="color:#756b60">5.0 / 5</span></p>
+    <blockquote>“A story about discovery, friendship, and the quiet power of nature.”</blockquote>
+    <p class="review">This classic story follows a young girl as she discovers a hidden garden. Its memorable characters and gentle message make it an enjoyable read for many ages.</p>
+    <span class="tag">Classic fiction</span>
+    <span class="tag">Family</span>
+  </article>
+</body>
+</html>
