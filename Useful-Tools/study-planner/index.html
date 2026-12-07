@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A simple study planner for organizing subjects, tasks and study sessions.">
+  <title>Study Planner</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#">Study<span>Space</span></a><span class="tagline">Plan calmly. Learn consistently.</span></header>
+  <main class="shell">
+    <section class="intro"><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Make room for progress.</h1><p>Organize what you need to learn, one task at a time.</p></section>
+    <section class="stats" aria-label="Study progress">
+      <article class="stat"><span>Total tasks</span><strong id="totalCount">0</strong></article>
+      <article class="stat"><span>Completed</span><strong id="doneCount">0</strong></article>
+      <article class="stat"><span>Remaining</span><strong id="remainingCount">0</strong></article>
+    </section>
+    <section class="panel">
+      <div class="section-heading"><div><p class="eyebrow">TASK MANAGER</p><h2>Add a study task</h2></div></div>
+      <form id="taskForm" class="task-form">
+        <label>Task or topic<input id="taskTitle" maxlength="90" placeholder="e.g. Revise quadratic equations" required></label>
+        <label>Subject<input id="subject" maxlength="40" placeholder="e.g. Mathematics" required></label>
+        <label>Due date<input id="dueDate" type="date"></label>
+        <label>Priority<select id="priority"><option value="Normal">Normal</option><option value="High">High</option><option value="Low">Low</option></select></label>
+        <button class="primary" type="submit">Add task <span aria-hidden="true">＋</span></button>
+      </form>
+    </section>
+    <section class="panel">
+      <div class="list-heading"><div><p class="eyebrow">YOUR PLAN</p><h2>Study tasks</h2></div><select id="filter" aria-label="Filter tasks"><option value="all">All tasks</option><option value="active">In progress</option><option value="done">Completed</option></select></div>
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+      <p id="emptyState" class="empty">No tasks yet. Add your first study task above.</p>
+      <button id="clearDone" class="text-button" type="button">Clear completed tasks</button>
+    </section>
+    <p class="note">Your tasks are saved in this browser on this device. They are not uploaded to a server.</p>
+  </main>
+  <footer>StudySpace · A small step every day adds up.</footer>
+</body>
+</html>
