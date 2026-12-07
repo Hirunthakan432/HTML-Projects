@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Count characters and words as the user types.">
+<title>Text Character Counter</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:32px 16px;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f3f6fb;color:#172033;line-height:1.6}
+main{width:min(100%,850px);margin:auto;background:#fff;padding:clamp(22px,5vw,42px);border-radius:20px;box-shadow:0 14px 40px #18274612}
+h1{line-height:1.15;color:#20376f;margin-top:0}p{color:#53627a}.panel{padding:20px;border:1px solid #e2e8f0;border-radius:14px;background:#f8faff}
+button,.button{border:0;border-radius:9px;padding:11px 17px;background:#3156a5;color:#fff;font:inherit;font-weight:650;cursor:pointer}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;margin:6px 0 12px}
+label{font-weight:600}a{color:#3156a5}small,.muted{color:#64748b}
+
+</style>
+</head>
+<body><main><p class="muted">HTML PROJECT COLLECTION</p><h1>Text Character Counter</h1><p>Count characters and words as the user types.</p><div class="panel"><label for="message">Your text</label><textarea id="message" rows="6" placeholder="Start typing..."></textarea><p>Characters: <strong id="chars">0</strong></p><p>Words: <strong id="words">0</strong></p></div></main>
+<script>const box=document.querySelector('#message');box.addEventListener('input',()=>{document.querySelector('#chars').textContent=box.value.length;document.querySelector('#words').textContent=box.value.trim()?box.value.trim().split(/\s+/).length:0})</script>
+</body></html>
